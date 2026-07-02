@@ -1,8 +1,8 @@
 'use strict';
 
-import { ws } from 'ws';
-import { createClient } from '@supabase/supabase-js';
-import { supabaseUrl, supabaseServiceRoleKey } from './env';
+const { createClient } = require('@supabase/supabase-js');
+const { supabaseUrl, supabaseServiceRoleKey } = require('./env');
+const { ws } = require(ws);
 
 // Instancia única del cliente de Supabase con la llave de servicio
 // La service role key omite las políticas de RLS; la autorización se controla en los middlewares de Express
@@ -15,4 +15,4 @@ const supabase = createClient(supabaseUrl, supabaseServiceRoleKey, {
   },
 });
 
-export default supabase;
+module.exports = supabase;
