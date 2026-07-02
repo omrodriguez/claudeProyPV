@@ -1,0 +1,7 @@
+node_modules/
+.env
+.supabase_pass
+*.log
+dist/
+coverage/
+.DS_Store

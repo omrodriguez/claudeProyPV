@@ -1,0 +1,11 @@
+{
+  "_comentario": "INSTRUCCIONES: Este archivo NO reemplaza tu package.json. Copia únicamente las entradas de 'devDependencies' que falten en tu proyecto y ejecuta 'npm install'. El script 'test' ya existe en tu package.json.",
+  "devDependencies": {
+    "@babel/core": "^7.24.7",
+    "@babel/preset-env": "^7.24.7",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
+  }
+}

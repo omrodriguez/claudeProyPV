@@ -1,0 +1,93 @@
+erDiagram
+  USUARIOS ||--o{ VENTAS : registra
+  USUARIOS ||--o{ CORTE_CAJA : opera
+  USUARIOS ||--o{ MOVIMIENTOS_INVENTARIO : registra
+  PRODUCTOS ||--o{ DETALLE_VENTA : "se vende en"
+  PRODUCTOS ||--o{ MOVIMIENTOS_INVENTARIO : afecta
+  VENTAS ||--|{ DETALLE_VENTA : contiene
+  VENTAS }o--|| CORTE_CAJA : "pertenece a"
+  VENTAS ||--o{ MOVIMIENTOS_INVENTARIO : "genera (venta/devolución)"
+
+  USUARIOS {
+    int id_usuario PK
+    string nombre_usuario
+    string nombre_completo
+    string password_hash
+    string rol
+    boolean activo
+    datetime fecha_creacion
+    datetime ultimo_acceso
+  }
+
+  PRODUCTOS {
+    int id_producto PK
+    string sku
+    string nombre
+    string categoria
+    string descripcion
+    decimal precio_venta
+    decimal costo
+    int stock_actual
+    int stock_minimo
+    boolean activo
+    datetime fecha_creacion
+    datetime fecha_actualizacion
+  }
+
+  VENTAS {
+    int id_venta PK
+    int id_corte_caja FK
+    int id_usuario FK
+    int id_usuario_autorizo_descuento FK
+    int id_venta_original FK
+    datetime fecha_venta
+    decimal subtotal
+    decimal descuento
+    decimal total
+    string metodo_pago
+    decimal monto_efectivo
+    decimal monto_tarjeta
+    decimal cambio
+    string estado
+  }
+
+  DETALLE_VENTA {
+    int id_detalle PK
+    int id_venta FK
+    int id_producto FK
+    int cantidad
+    decimal precio_unitario
+    decimal descuento_unitario
+    decimal subtotal
+  }
+
+  CORTE_CAJA {
+    int id_corte PK
+    int id_usuario FK
+    datetime fecha_apertura
+    datetime fecha_cierre
+    decimal fondo_inicial
+    decimal total_ventas_efectivo
+    decimal total_ventas_tarjeta
+    decimal total_ventas_mixto
+    decimal total_efectivo_esperado
+    decimal total_efectivo_contado
+    decimal diferencia
+    string comentario_diferencia
+    string estado
+  }
+
+  MOVIMIENTOS_INVENTARIO {
+    int id_movimiento PK
+    int id_producto FK
+    int id_usuario FK
+    int id_venta FK
+    string tipo_movimiento
+    int cantidad
+    int stock_resultante
+    string motivo
+    string proveedor
+    decimal costo_unitario
+    string comentario
+    datetime fecha_movimiento
+  }
