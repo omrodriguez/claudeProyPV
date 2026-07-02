@@ -1,5 +1,7 @@
 'use strict';
 
+import ws from 'ws';
+
 const { createClient } = require('@supabase/supabase-js');
 const { supabaseUrl, supabaseServiceRoleKey } = require('./env');
 
@@ -9,6 +11,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceRoleKey, {
   auth: {
     // Desactivar la persistencia de sesión en el servidor (no es un cliente de navegador)
     persistSession: false,
+    realtime: { transport: ws },
     autoRefreshToken: false,
   },
 });
