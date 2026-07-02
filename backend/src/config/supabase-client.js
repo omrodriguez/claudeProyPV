@@ -2,7 +2,7 @@
 
 const { createClient } = require('@supabase/supabase-js');
 const { supabaseUrl, supabaseServiceRoleKey } = require('./env');
-const { ws } = require(ws);
+const { ws } = require('ws');
 
 // Instancia única del cliente de Supabase con la llave de servicio
 // La service role key omite las políticas de RLS; la autorización se controla en los middlewares de Express
